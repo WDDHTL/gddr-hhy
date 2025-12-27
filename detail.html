@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 文档类型和字符集声明 -->
+    <meta charset="UTF-8">
+    <!-- 响应式视口设置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 商品详情页面标题 -->
+    <title>商品详情 - 京东</title>
+    <!-- 引入外部CSS样式表 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 登录弹窗 - 详情页使用模态框登录方式 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <!-- 关闭按钮 -->
+            <span class="close">&times;</span>
+            <h2>用户登录</h2>
+            <!-- 登录表单 -->
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="请输入账号" required>
+                <input type="password" id="password" placeholder="请输入密码" required>
+                <button type="submit">登录</button>
+            </form>
+            <!-- 登录提示信息 -->
+            <p class="login-tip">提示：账号123，密码123</p>
+        </div>
+    </div>
+
+    <!-- 顶部导航区域 -->
+    <header>
+        <!-- 顶部导航栏 -->
+        <div class="top-nav">
+            <div class="container">
+                <!-- 左侧导航链接 -->
+                <div class="nav-left">
+                    <a href="index.html">京东首页</a>
+                    <span>|</span>
+                    <a href="#">注册</a>
+                    <span>|</span>
+                    <!-- 登录按钮，触发模态框显示 -->
+                    <a href="#" id="loginBtn">登录</a>
+                    <span>|</span>
+                    <a href="#">我的订单</a>
+                </div>
+                <!-- 右侧导航链接 -->
+                <div class="nav-right">
+                    <a href="#">客户服务</a>
+                    <span>|</span>
+                    <a href="#">网站导航</a>
+                    <span>|</span>
+                    <a href="#">手机京东</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主头部区域：Logo和搜索功能 -->
+        <div class="main-header">
+            <div class="container">
+                <!-- 网站Logo -->
+                <div class="logo">
+            <img src="素材/jd.png" alt="京东Logo">
+        </div>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索商品">
+                    <button>搜索</button>
+                </div>
+                <div class="cart">
+                    <a href="#">购物车</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分类导航 -->
+        <nav class="category-nav">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">全部商品分类</a></li>
+                    <li><a href="#">数码</a></li>
+                    <li><a href="#">家电</a></li>
+                    <li><a href="#">服装</a></li>
+                    <li><a href="#">食品</a></li>
+                    <li><a href="#">母婴</a></li>
+                    <li><a href="#">美妆</a></li>
+                    <li><a href="#">家居</a></li>
+                    <li><a href="#">运动</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <main>
+        <div class="container">
+            <!-- 商品详情 -->
+            <div class="detail-main">
+                <!-- 商品图片 -->
+                <div class="detail-images">
+                    <div class="main-image-container">
+                        <img id="product-image" src="素材/华硕（ASUS） 15.6英寸便携显示器 全高清IPS屏 USB-C接口 迷你HDMI 防眩光蓝光滤镜 商务旅行外接显示器.avif" alt="华硕便携显示器">
+                    </div>
+                </div>
+
+                <!-- 商品信息 -->
+                <div class="detail-info">
+                    <h1 class="detail-title" id="product-title">华硕15.6英寸便携显示器 全高清IPS屏 USB-C接口</h1>
+                    <div class="detail-price" id="product-price">¥1409.73</div>
+                    <div class="detail-rating">累计评价 6</div>
+                    
+                    <!-- 促销信息 -->
+                    <div class="promotion-info">
+                        <div class="promo-item">
+                            <span class="promo-label">促销</span>
+                            <span class="promo-content">企业会员3000元补贴，办公设备/易耗品一站式采购！企业首购 部分满8000减400</span>
+                        </div>
+                        <div class="promo-item">
+                            <span class="promo-label">配送</span>
+                            <span class="promo-content">平均3-14天送达 广东佛山市禅城区石湾镇街道 包邮</span>
+                        </div>
+                        <div class="promo-item">
+                            <span class="promo-label">服务</span>
+                            <span class="promo-content">可配送全球 · 闪电退款 · 极速审核 · 店铺发货&售后服务 · 专业质检，极速到账 · 不支持7天无理由退货</span>
+                        </div>
+                        <div class="promo-item">
+                            <span class="promo-label">税费</span>
+                            <span class="promo-content">价格已含税</span>
+                        </div>
+                    </div>
+
+                    <!-- 商品参数 -->
+                    <div class="detail-desc" id="product-desc">
+                        <p>华硕便携显示器，专为商务旅行和移动办公设计，提供出色的视觉体验和便携性。</p>
+                        <p>核心特性：</p>
+                        <ul>
+                            <li>品牌：华硕（ASUS）</li>
+                            <li>屏幕尺寸：15.6英寸</li>
+                            <li>分辨率：全高清IPS屏</li>
+                            <li>接口：USB-C、迷你HDMI</li>
+                            <li>特色功能：防眩光蓝光滤镜</li>
+                            <li>适用场景：商务旅行外接显示器</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 购买选项 -->
+                    <div class="purchase-options">
+                        <div class="option-group">
+                            <label>颜色：</label>
+                            <div class="color-options">
+                                <button class="option-btn active">黑色</button>
+                                <button class="option-btn">白色</button>
+                                <button class="option-btn">金色</button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label>版本：</label>
+                            <div class="version-options">
+                                <button class="option-btn active">标准版</button>
+                                <button class="option-btn">高配版</button>
+                                <button class="option-btn">旗舰版</button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label>数量：</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="number" value="1" min="1" max="99" class="quantity-input">
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="buy-btn">立即购买</button>
+                        <button class="add-cart-btn">加入购物车</button>
+                        <button class="collect-btn">收藏商品</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商品详情标签页 -->
+            <div class="detail-tabs">
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="description">商品介绍</button>
+                    <button class="tab-btn" data-tab="specifications">规格参数</button>
+                    <button class="tab-btn" data-tab="reviews">用户评价</button>
+                    <button class="tab-btn" data-tab="qa">常见问题</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="description">
+                        <h3>商品介绍</h3>
+                        <div class="content-section">
+                            <p>华硕15.6英寸便携显示器是一款专为移动办公和商务旅行设计的专业外接显示设备，提供出色的视觉体验和便捷的连接方式。</p>
+                            <p>产品特点：</p>
+                            <ul>
+                                <li>15.6英寸全高清IPS屏，色彩鲜艳，视角广阔</li>
+                                <li>USB-C和迷你HDMI双接口，兼容多种设备</li>
+                                <li>防眩光蓝光滤镜，保护视力，适合长时间使用</li>
+                                <li>轻薄便携设计，适合商务旅行和移动办公</li>
+                                <li>即插即用，无需额外驱动安装</li>
+                            </ul>
+                            <p>接口设计：配备USB-C和迷你HDMI接口，支持多种设备连接，满足不同使用场景需求。</p>
+                            <p>细节工艺：采用高品质材料，做工精细，确保产品耐用性和美观性。</p>
+                            <p>使用场景：适合商务旅行、移动办公、游戏娱乐等多种场景，提升工作效率和生活品质。</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="specifications">
+                        <h3>规格参数</h3>
+                        <div class="spec-table">
+                            <table>
+                                <tr><td>品牌</td><td id="spec-brand">华硕（ASUS）</td></tr>
+                                <tr><td>产品类型</td><td id="spec-model">便携显示器</td></tr>
+                                <tr><td>屏幕尺寸</td><td id="spec-screen">15.6英寸</td></tr>
+                                <tr><td>屏幕类型</td><td>全高清IPS屏</td></tr>
+                                <tr><td>分辨率</td><td>1920×1080</td></tr>
+                                <tr><td>接口类型</td><td>USB-C、迷你HDMI</td></tr>
+                                <tr><td>特色功能</td><td>防眩光蓝光滤镜</td></tr>
+                                <tr><td>产品重量</td><td>约800g</td></tr>
+                                <tr><td>产品尺寸</td><td>360×230×10mm</td></tr>
+                                <tr><td>电源要求</td><td>USB-C供电（5V/2A）</td></tr>
+                            </table>
+                        </div>
+                        <div class="spec-images">
+                            <h4>产品细节展示</h4>
+                            <div class="image-grid">
+                                <div class="spec-image-item">
+                                    <img src="素材/256e36a4d1f098a8.jpg.avif" alt="整体外观">
+                                    <p>整体外观设计</p>
+                                </div>
+                                <div class="spec-image-item">
+                                    <img src="素材/50668099bf790013.jpg.avif" alt="接口细节">
+                                    <p>接口配置细节</p>
+                                </div>
+                                <div class="spec-image-item">
+                                    <img src="素材/1f478e16323a6f2d.jpg.avif" alt="工艺细节">
+                                    <p>工艺制作细节</p>
+                                </div>
+                                <div class="spec-image-item">
+                                    <img src="素材/华硕（ASUS） 15.6英寸便携显示器 全高清IPS屏 USB-C接口 迷你HDMI 防眩光蓝光滤镜 商务旅行外接显示器.avif" alt="使用场景">
+                                    <p>实际使用场景</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="reviews">
+                        <h3>用户评价</h3>
+                        <div class="review-summary">
+                            <div class="rating-overview">
+                                <div class="rating-score">4.8</div>
+                                <div class="rating-stars">★★★★★</div>
+                                <div class="rating-count">基于 1234 条评价</div>
+                            </div>
+                        </div>
+                        <div class="review-list">
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <span class="reviewer">用户123***</span>
+                                    <span class="review-rating">★★★★★</span>
+                                    <span class="review-date">2024-01-15</span>
+                                </div>
+                                <div class="review-content">
+                                    手机质量很好，运行流畅，拍照效果很棒，非常满意！
+                                </div>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <span class="reviewer">用户456***</span>
+                                    <span class="review-rating">★★★★☆</span>
+                                    <span class="review-date">2024-01-10</span>
+                                </div>
+                                <div class="review-content">
+                                    整体不错，就是价格有点贵，希望能有更多优惠活动。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="qa">
+                        <h3>常见问题</h3>
+                        <div class="qa-list">
+                            <div class="qa-item">
+                                <div class="question">Q: 这款手机支持双卡双待吗？</div>
+                                <div class="answer">A: 是的，支持双卡双待功能。</div>
+                            </div>
+                            <div class="qa-item">
+                                <div class="question">Q: 电池续航时间如何？</div>
+                                <div class="answer">A: 正常使用情况下可以续航一整天。</div>
+                            </div>
+                            <div class="qa-item">
+                                <div class="question">Q: 支持无线充电吗？</div>
+                                <div class="answer">A: 支持无线充电和快速充电功能。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-service">
+                <div class="service-item">
+                    <h3>购物指南</h3>
+                    <ul>
+                        <li><a href="#">购物流程</a></li>
+                        <li><a href="#">会员介绍</a></li>
+                        <li><a href="#">常见问题</a></li>
+                    </ul>
+                </div>
+                <div class="service-item">
+                    <h3>支付方式</h3>
+                    <ul>
+                        <li><a href="#">货到付款</a></li>
+                        <li><a href="#">在线支付</a></li>
+                        <li><a href="#">分期付款</a></li>
+                    </ul>
+                </div>
+                <div class="service-item">
+                    <h3>配送方式</h3>
+                    <ul>
+                        <li><a href="#">上门自提</a></li>
+                        <li><a href="#">211限时达</a></li>
+                        <li><a href="#">配送服务查询</a></li>
+                    </ul>
+                </div>
+                <div class="service-item">
+                    <h3>售后服务</h3>
+                    <ul>
+                        <li><a href="#">售后政策</a></li>
+                        <li><a href="#">价格保护</a></li>
+                        <li><a href="#">退款说明</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>京东JD.COM-专业的综合网上购物商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

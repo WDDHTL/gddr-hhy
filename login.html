@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 文档类型和字符集声明 -->
+    <meta charset="UTF-8">
+    <!-- 响应式视口设置 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 登录页面标题 -->
+    <title>用户登录 - 京东</title>
+    <!-- 引入基础样式表 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 登录页面专用样式 -->
+    <style>
+        /* 重置默认边距和字体 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        /* 登录页面容器：全屏居中布局 */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 京东红色渐变背景 */
+            background: linear-gradient(135deg, #e1251b 0%, #c81623 100%);
+        }
+        
+        /* 登录表单容器样式 */
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        /* 登录头部：Logo和标题 */
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header img {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+        
+        .login-header h1 {
+            color: #e1251b;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        /* 登录表单输入框样式 */
+        .login-form input {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .login-form button {
+            width: 100%;
+            height: 45px;
+            background-color: #e1251b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .login-form button:hover {
+            background-color: #c81623;
+        }
+        
+        .login-tip {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-link a {
+            color: #e1251b;
+            text-decoration: none;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="素材/jd.png" alt="京东">
+                <h1>用户登录</h1>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                        <input type="text" id="username" placeholder="请输入账号" required>
+                        <input type="password" id="password" placeholder="请输入密码" required>
+                        <button type="submit">登录</button>
+                    </form>
+            
+            <p class="login-tip">提示：账号123，密码123</p>
+            
+            <div class="back-link">
+                <a href="index.html">← 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 等待页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    
+                    if (username === '123' && password === '123') {
+                        alert('登录成功！');
+                        // 登录成功后跳转回首页
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('账号或密码错误，请重新输入！');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
